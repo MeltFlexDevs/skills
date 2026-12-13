@@ -204,6 +204,12 @@ mcp_servers:
 ```
 Start `hermes chat` (or run `/reload-mcp` in a session) to load the six MeltFlex tools. Full guide: <https://www.meltflexai.com/mcp>.
 
+## Glama
+
+[![MeltFlex AI MCP server](https://glama.ai/mcp/servers/MeltFlexDevs/skills/badges/score.svg)](https://glama.ai/mcp/servers/MeltFlexDevs/skills)
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/MeltFlexDevs/skills). There you can browse its tools, check its quality score and try it online in the [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything. The hosted server, which needs no install, is listed as a [Glama connector](https://glama.ai/mcp/connectors/io.github.MeltFlexDevs/meltflex).
+
 ## Going further
 
 - **API docs:** <https://www.meltflexai.com/api>
