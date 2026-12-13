@@ -1,4 +1,4 @@
-# Publishes MeltFlex DevS MCP servers to the official MCP Registry
+# Publishes MeltFlexDevs MCP servers to the official MCP Registry
 # (registry.modelcontextprotocol.io) under io.github.MeltFlexDevs/*.
 # Auth is GitHub OIDC: no token or secret is stored anywhere.
 # Run it by hand from the Actions tab, after bumping "version" in a file.
@@ -9,7 +9,7 @@ on:
     inputs:
       files:
         description: "server.json files to publish (space separated)"
-        default: "registry/meltflex.server.json registry/techdrawai.server.json"
+        default: "server.json registry/techdrawai.server.json"
         required: true
 
 permissions:
