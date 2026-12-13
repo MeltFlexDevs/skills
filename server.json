@@ -2,12 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.MeltFlexDevs/meltflex",
   "title": "MeltFlex AI",
-  "description": "AI interior design — restyle rooms, place furniture, and virtually stage spaces from a photo.",
-  "repository": { "url": "https://github.com/MeltFlexDevs/skills", "source": "github" },
-  "version": "0.6.0",
+  "description": "AI interior design from a photo: restyle rooms, floor plans to 3D, walkthrough videos, 3D furniture.",
+  "version": "0.6.1",
   "websiteUrl": "https://www.meltflexai.com/mcp",
+  "repository": {
+    "url": "https://github.com/MeltFlexDevs/skills",
+    "source": "github"
+  },
   "remotes": [
-    { "type": "streamable-http", "url": "https://www.meltflexai.com/mcp" }
+    {
+      "type": "streamable-http",
+      "url": "https://www.meltflexai.com/mcp"
+    }
   ],
   "packages": [
     {
@@ -15,12 +21,14 @@
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "meltflex-mcp",
       "version": "0.6.0",
-      "transport": { "type": "stdio" },
+      "transport": {
+        "type": "stdio"
+      },
       "environmentVariables": [
         {
           "name": "MELTFLEX_API_KEY",
-          "description": "Your MeltFlex API key (mf_sk_...). Requires an active MeltFlex subscription — generate a key at https://www.meltflexai.com/settings.",
-          "isRequired": true,
+          "description": "Your MeltFlex API key (mf_sk_...), any active subscription. Create one at https://www.meltflexai.com/settings, or run `npx -y meltflex-mcp auth login` to sign in through the browser instead.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

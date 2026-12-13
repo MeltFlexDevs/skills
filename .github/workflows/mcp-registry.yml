@@ -1,0 +1,41 @@
+# Publishes MeltFlex DevS MCP servers to the official MCP Registry
+# (registry.modelcontextprotocol.io) under io.github.MeltFlexDevs/*.
+# Auth is GitHub OIDC: no token or secret is stored anywhere.
+# Run it by hand from the Actions tab, after bumping "version" in a file.
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "server.json files to publish (space separated)"
+        default: "registry/meltflex.server.json registry/techdrawai.server.json"
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher v1.8.27
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.27/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          for f in $FILES; do
+            echo "::group::$f"
+            ./mcp-publisher publish "$f"
+            echo "::endgroup::"
+          done
